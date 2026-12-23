@@ -39,3 +39,15 @@ Code comments are in Turkish. Comments in English are fine too.
 ## Releasing
 
 Update the version in `package.json`, `src-tauri/Cargo.toml` and `src-tauri/tauri.conf.json`, then push a tag such as `v0.2.0`. GitHub Actions builds the packages and publishes the release.
+
+### Signing the Mac app
+
+Without these repository secrets (Settings → Secrets and variables → Actions) the Mac package is built but not notarized. With all five, the workflow signs it, has Apple notarize it and checks the result.
+
+| Secret | Value |
+| --- | --- |
+| `APPLE_CERTIFICATE` | The *Developer ID Application* certificate with its private key, exported as `.p12` and converted with `openssl base64 -A -in cert.p12` |
+| `APPLE_CERTIFICATE_PASSWORD` | The password chosen when exporting the `.p12` |
+| `APPLE_API_ISSUER` | Issuer ID from App Store Connect → Users and Access → Integrations |
+| `APPLE_API_KEY` | Key ID of an API key with Developer access |
+| `APPLE_API_KEY_P8` | The full text of that key's `.p8` file |

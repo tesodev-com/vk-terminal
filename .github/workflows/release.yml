@@ -25,7 +25,40 @@ jobs:
       - if: runner.os == 'macOS'
         run: rustup target add x86_64-apple-darwin
       - run: pnpm install --frozen-lockfile
+      # Gizli değerler yoksa paket Apple kimliği olmadan imzalanır (tauri.conf.json: "-")
+      - name: Apple imzasını hazırla
+        if: runner.os == 'macOS'
+        env:
+          CERT: ${{ secrets.APPLE_CERTIFICATE }}
+          CERT_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+          ISSUER: ${{ secrets.APPLE_API_ISSUER }}
+          KEY_ID: ${{ secrets.APPLE_API_KEY }}
+          KEY_P8: ${{ secrets.APPLE_API_KEY_P8 }}
+        run: |
+          if [ -z "$CERT$CERT_PASSWORD$ISSUER$KEY_ID$KEY_P8" ]; then
+            echo "::warning::Apple bilgileri yok, paket onaysız çıkacak"; exit 0
+          fi
+          for v in CERT CERT_PASSWORD ISSUER KEY_ID KEY_P8; do
+            [ -n "${!v}" ] || { echo "::error::$v eksik (CONTRIBUTING.md, Releasing)"; exit 1; }
+          done
+          printf '%s\n' "$KEY_P8" > "$RUNNER_TEMP/apple.p8"
+          {
+            echo "APPLE_CERTIFICATE=$(printf %s "$CERT" | tr -d '[:space:]')"
+            echo "APPLE_CERTIFICATE_PASSWORD=$CERT_PASSWORD"
+            echo "APPLE_SIGNING_IDENTITY=Developer ID Application"
+            echo "APPLE_API_ISSUER=$ISSUER"
+            echo "APPLE_API_KEY=$KEY_ID"
+            echo "APPLE_API_KEY_PATH=$RUNNER_TEMP/apple.p8"
+          } >> "$GITHUB_ENV"
       - run: pnpm bundle ${{ matrix.args }}
+      - name: Apple onayını denetle
+        if: runner.os == 'macOS' && env.APPLE_API_KEY != ''
+        run: |
+          hdiutil attach -nobrowse -mountpoint "$RUNNER_TEMP/dmg" src-tauri/target/universal-apple-darwin/release/bundle/dmg/*.dmg
+          app="$RUNNER_TEMP/dmg/VK Terminal.app"
+          codesign --verify --deep --strict --verbose=2 "$app"
+          xcrun stapler validate "$app"
+          spctl --assess --type execute --verbose=2 "$app"
       - name: Dosyaları sürümden sürüme aynı adla topla
         run: |
           mkdir out

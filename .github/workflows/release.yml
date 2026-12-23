@@ -51,10 +51,15 @@ jobs:
             echo "APPLE_API_KEY_PATH=$RUNNER_TEMP/apple.p8"
           } >> "$GITHUB_ENV"
       - run: pnpm bundle ${{ matrix.args }}
-      - name: Apple onayını denetle
+      - name: Apple onayını tamamla ve denetle
         if: runner.os == 'macOS' && env.APPLE_API_KEY != ''
         run: |
-          hdiutil attach -nobrowse -mountpoint "$RUNNER_TEMP/dmg" src-tauri/target/universal-apple-darwin/release/bundle/dmg/*.dmg
+          dmg=$(ls src-tauri/target/universal-apple-darwin/release/bundle/dmg/"VK Terminal"*.dmg)
+          # Tauri yalnız uygulamayı onaylatıyor; indirilen dosyanın kendisi de onaylı olsun
+          xcrun notarytool submit "$dmg" --key "$APPLE_API_KEY_PATH" --key-id "$APPLE_API_KEY" --issuer "$APPLE_API_ISSUER" --wait --timeout 20m
+          xcrun stapler staple "$dmg"
+          spctl --assess --type open --context context:primary-signature --verbose=2 "$dmg"
+          hdiutil attach -nobrowse -mountpoint "$RUNNER_TEMP/dmg" "$dmg"
           app="$RUNNER_TEMP/dmg/VK Terminal.app"
           codesign --verify --deep --strict --verbose=2 "$app"
           xcrun stapler validate "$app"
@@ -63,9 +68,23 @@ jobs:
         run: |
           mkdir out
           for x in dmg deb rpm AppImage; do
-            find src-tauri/target -path '*/bundle/*' -name "*.$x" -exec cp {} "out/vk-terminal-${{ matrix.name }}.$x" \;
+            # Yalnız kendi paketimiz: bundle klasöründe paketleme araçlarının dosyaları da olabiliyor
+            find src-tauri/target -path '*/release/bundle/*' -type f -name "VK Terminal*.$x" > found
+            [ -s found ] || continue
+            [ "$(wc -l < found)" -eq 1 ] || { echo "::error::Birden çok .$x var"; cat found; exit 1; }
+            cp "$(cat found)" "out/vk-terminal-${{ matrix.name }}.$x"
           done
           ls -la out
+      - name: Linux paketlerinin içini denetle
+        if: runner.os == 'Linux'
+        run: |
+          cd out
+          dpkg-deb -c *.deb | grep -q usr/bin/vk-terminal
+          for x in deb rpm AppImage; do ls *.$x; done
+          mkdir "$RUNNER_TEMP/ai" && cp *.AppImage "$RUNNER_TEMP/ai/a" && cd "$RUNNER_TEMP/ai"
+          chmod +x a && ./a --appimage-extract > /dev/null
+          test -x squashfs-root/usr/bin/vk-terminal
+          find squashfs-root -name 'libwebkit2gtk-4.1.so*' | grep .
       - uses: actions/upload-artifact@v4
         with: { name: '${{ matrix.name }}', path: out, if-no-files-found: error }
   publish:

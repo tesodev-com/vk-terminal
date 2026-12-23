@@ -20,7 +20,7 @@ Code comments are in Turkish. Comments in English are fine too.
 | `src/lib/session.svelte.ts` | One tab: keeps the terminal and the desktop in sync |
 | `src/lib/probe.ts` | Scripts that read system state; the same ones run locally and over SSH |
 | `src/ui/` | Screens |
-| `docs/` | The website |
+| `site/` | The website. `node site/build.mjs` writes the pages into `docs/`; do not edit those by hand |
 
 [README.tr.md](README.tr.md#yapı) has the complete table in Turkish.
 

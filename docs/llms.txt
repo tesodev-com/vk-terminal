@@ -1,0 +1,35 @@
+# VK Terminal
+
+> Free, open source terminal for macOS and Linux. A file manager, editor, Git and SSH tools sit beside a real shell and show the same folder.
+
+## What is VK Terminal?
+
+VK Terminal is a free, open source terminal app for macOS and Linux with a graphical desktop next to the shell. The desktop has a file manager, editor, Git, SSH tools, a browser and system screens, and it always shows the folder the shell is in.
+
+## Which systems does it run on?
+
+macOS 14 or later on Apple and Intel chips, and Linux on Intel/AMD (x64) and ARM (arm64). Linux packages come as .deb, .rpm and .AppImage. There is no Windows version yet.
+
+## Do I have to give up my shell?
+
+No. Each tab runs the shell you already use, with your own settings. zsh, bash, fish and sh are supported.
+
+## Can I manage a server with it?
+
+Yes. Open an SSH tab and the file manager, editor, logs, services and disks work on that server. You can copy files by dragging them, also between two servers.
+
+## Does it collect my data?
+
+No. It has no telemetry and needs no account. Command history stays on your computer.
+
+## Is it really free?
+
+Yes. It is published by Tesodev under the MIT license, so you can also use it at work and change the code.
+
+## Links
+
+- [Website](https://tesodev-com.github.io/vk-terminal/) and [Turkish version](https://tesodev-com.github.io/vk-terminal/tr/)
+- [Source code](https://github.com/tesodev-com/vk-terminal)
+- [Download](https://github.com/tesodev-com/vk-terminal/releases/latest)
+- [Security notes](https://github.com/tesodev-com/vk-terminal/blob/main/SECURITY.md)
+- [Contributing](https://github.com/tesodev-com/vk-terminal/blob/main/CONTRIBUTING.md)

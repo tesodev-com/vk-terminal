@@ -1,6 +1,6 @@
 # VK Terminal
 
-[English](README.md) · [Tanıtım sayfası](https://tesodev-com.github.io/vk-terminal/) · [İndir](https://github.com/tesodev-com/vk-terminal/releases/latest)
+[English](README.md) · [Tanıtım sayfası](https://tesodev-com.github.io/vk-terminal/tr/) · [İndir](https://github.com/tesodev-com/vk-terminal/releases/latest)
 
 ![Solda dosyalar, sağda aynı klasördeki terminal](docs/img/files.png)
 

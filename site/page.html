@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="[[en||tr]]">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{head}}
+<link rel="icon" href="{{root}}icon.svg" type="image/svg+xml">
+<link rel="preload" href="{{root}}fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: Atkinson; src: url({{root}}fonts/atkinson-hyperlegible-next-latin-ext-wght-normal.woff2); font-weight: 200 800; font-display: swap; unicode-range: U+0100-02AF, U+1E00-1EFF, U+20A0-20AB; }
+@font-face { font-family: Atkinson; src: url({{root}}fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2); font-weight: 200 800; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+2000-206F, U+2190-2193; }
+@font-face { font-family: JB; src: url({{root}}fonts/jetbrains-mono-latin-ext-400-normal.woff2); font-display: swap; unicode-range: U+0100-02AF; }
+@font-face { font-family: JB; src: url({{root}}fonts/jetbrains-mono-latin-400-normal.woff2); font-display: swap; unicode-range: U+0000-00FF, U+0131, U+2000-206F; }
+:root { --pine: #12241e; --pine-2: #1c332b; --sage: #dfe1df; --desk: #fafbfa; --ink: #16211d; --ink-2: #4b5852; --gold: #f0b429; --act: #14664c; --mint: #dfe8e1; --mint-2: #9fb3a8; --line: #ccd2ce; --mono: JB, Menlo, monospace; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--desk); color: var(--ink); font: 18px/1.55 Atkinson, system-ui, sans-serif; }
+a { color: var(--act); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+h1, h2, h3, p { margin: 0; }
+h1, h2 { text-wrap: balance; }
+.w { width: min(1120px, 100% - 40px); margin-inline: auto; }
+.top { background: var(--pine); color: var(--mint); }
+nav { display: flex; align-items: center; gap: 22px; padding: 18px 0; font-size: 16px; }
+nav b { display: flex; align-items: center; gap: 9px; margin-right: auto; font-size: 17px; }
+nav a { color: var(--mint); text-decoration: none; }
+nav a:hover { text-decoration: underline; }
+.hero { padding: 56px 0 0; }
+h1 { max-width: 15ch; font-size: clamp(38px, 6.4vw, 68px); font-weight: 700; line-height: 1.04; letter-spacing: -.02em; }
+.hero > p { max-width: 56ch; margin-top: 20px; font-size: 20px; color: #c2d0c7; }
+.get { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-top: 28px; }
+.get a:not(.main) { color: var(--mint); }
+.main { padding: 13px 20px; border-radius: 8px; background: var(--gold); color: #1c1503; font-weight: 650; text-decoration: none; }
+.main:hover { background: #ffc748; }
+.shot { display: block; width: 100%; height: auto; border-radius: 10px; }
+.hero .shot { margin-top: 48px; border-radius: 10px 10px 0 0; box-shadow: 0 0 0 1px #35504460; }
+/* Tıkla, komutu gör */
+.try { display: grid; grid-template-columns: 1fr 1fr; margin: 84px 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.try > div:first-child { padding: 34px 34px 38px; background: #fff; }
+h2 { font-size: 32px; line-height: 1.15; letter-spacing: -.01em; }
+.try p { margin: 12px 0 22px; color: var(--ink-2); }
+.acts { display: grid; gap: 2px; margin: 0 -10px; }
+.acts button { padding: 9px 10px; border: 0; border-radius: 6px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.acts button:hover { background: #eef1ee; }
+.acts button[aria-pressed=true] { background: #f7dfa9; }
+.term { min-height: 330px; padding: 34px 26px; background: var(--pine); color: var(--mint); font: 14.5px/1.75 var(--mono); overflow-wrap: anywhere; white-space: pre-wrap; }
+.term i { font-style: normal; color: #83c582; } .term u { text-decoration: none; color: var(--gold); }
+.term .cur { display: inline-block; width: .6em; height: 1.15em; vertical-align: -.2em; border: 1px solid var(--gold); }
+.row { display: grid; grid-template-columns: 5fr 7fr; gap: 48px; align-items: center; margin: 84px 0; }
+.row p { margin-top: 12px; color: var(--ink-2); max-width: 46ch; }
+.row .shot { border: 1px solid var(--line); }
+.row:nth-of-type(even) .shot { order: -1; }
+.row:nth-of-type(even) { grid-template-columns: 7fr 5fr; }
+.more { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px 40px; padding: 60px 0; border-top: 1px solid var(--line); }
+.more h3 { font-size: 18px; } .more p { color: var(--ink-2); font-size: 17px; }
+.faq { display: grid; grid-template-columns: 1fr 2fr; gap: 24px 48px; padding: 60px 0 72px; border-top: 1px solid var(--line); }
+.faq h3 { font-size: 18px; } .faq p { margin: 4px 0 24px; max-width: 64ch; color: var(--ink-2); }
+.dl { padding: 64px 0; background: var(--sage); }
+.dl table { width: 100%; margin-top: 24px; border-collapse: collapse; }
+.dl th, .dl td { padding: 13px 0; border-top: 1px solid #b9c0bb; text-align: left; vertical-align: top; }
+.dl th { width: 34%; font-weight: 650; }
+.dl td a { display: inline-block; margin-right: 22px; }
+.dl > div > p { max-width: 68ch; margin-top: 20px; font-size: 17px; }
+footer { padding: 34px 0 48px; background: var(--pine); color: var(--mint-2); font-size: 16px; }
+footer a { color: var(--mint); } footer .w { display: flex; flex-wrap: wrap; gap: 8px 26px; }
+@media (max-width: 800px) {
+  body { font-size: 17px; } nav { gap: 16px; } .hero { padding-top: 30px; }
+  .try, .row, .row:nth-of-type(even) { grid-template-columns: minmax(0, 1fr); gap: 24px; margin: 56px 0; } .try { gap: 0; }
+  .row:nth-of-type(even) .shot { order: 0; } .try > div:first-child { padding: 24px; } .term { padding: 24px; min-height: 220px; }
+  .more, .faq { grid-template-columns: 1fr; } .dl th, .dl td { display: block; width: auto; } .dl td { border: 0; padding-top: 0; }
+}
+@media (max-width: 480px) { nav .wide { display: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="w">
+    <nav aria-label="[[Main||Ana menü]]">
+      <b><img src="{{root}}icon.svg" width="28" height="28" alt="">VK Terminal</b>
+      <a class="wide" href="#download">[[Download||İndir]]</a>
+      <a href="https://github.com/tesodev-com/vk-terminal">GitHub</a>
+      <a href="{{other}}" hreflang="[[tr||en]]" lang="[[tr||en]]">[[Türkçe||English]]</a>
+    </nav>
+    <div class="hero">
+      <h1>[[A terminal with a desktop next to it||Yanında masaüstü olan terminal]]</h1>
+      <p>[[Every tab is a real shell. Beside it, a desktop shows the same folder. Click something and its command appears in the terminal. Type a command and the desktop follows.||Her sekme gerçek bir kabuk. Yanında aynı klasörü gösteren bir masaüstü var. Bir şeye tıklayınca komutu terminalde görünür. Komut yazınca masaüstü de ona uyar.]]</p>
+      <div class="get">
+        <a class="main" id="get" href="#download">[[Download||İndir]]</a>
+        <span>[[Free and open source, for macOS and Linux||macOS ve Linux için, ücretsiz ve açık kaynak]]</span>
+      </div>
+      <img class="shot" fetchpriority="high" src="{{root}}img/files.png" width="1920" height="1200" alt="[[VK Terminal: a folder with its right-click menu on the left, the terminal in the same folder on the right||VK Terminal: solda sağ tık menüsü açık bir klasör, sağda aynı klasördeki terminal]]">
+    </div>
+  </div>
+</header>
+<main class="w">
+  <section class="try">
+    <div>
+      <h2>[[You click, it shows the command||Sen tıkla, komutunu göstersin]]</h2>
+      <p>[[The desktop works through ordinary commands, so you pick them up as you go. Try a few:||Masaüstü işini sıradan komutlarla yapar, sen de kullandıkça öğrenirsin. Birkaçını dene:]]</p>
+      <div class="acts" id="acts"></div>
+    </div>
+    <div class="term" id="term" aria-live="polite"></div>
+  </section>
+  <section class="row">
+    <div>
+      <h2>[[Servers feel like your own computer||Sunucu da kendi bilgisayarın gibi]]</h2>
+      <p>[[Open an SSH tab and the same screens work on the other machine: files, editor, logs, disks. Drag files over to copy them, even from one server to another. Create keys and install them on a server without looking up the steps.||SSH sekmesi açınca aynı ekranlar öbür makinede çalışır: dosyalar, editör, günlükler, diskler. Dosyaları sürükleyerek kopyala, iki sunucu arasında bile. Anahtar oluştur, sunucuya kur; adımlarını aramana gerek kalmaz.]]</p>
+    </div>
+    <img class="shot" src="{{root}}img/ssh.png" width="1920" height="1200" loading="lazy" alt="[[SSH keys and saved servers next to the terminal||Terminalin yanında SSH anahtarları ve kayıtlı sunucular]]">
+  </section>
+  <section class="row">
+    <div>
+      <h2>[[See what changed before you commit||Kaydetmeden önce ne değişti, gör]]</h2>
+      <p>[[The Git screen shows changes line by line, your branches and recent commits. Staging, committing and pushing run as ordinary git commands.||Git ekranı değişiklikleri satır satır, dalları ve son kayıtları gösterir. Ekleme, kaydetme ve gönderme sıradan git komutlarıyla yapılır.]]</p>
+    </div>
+    <img class="shot" src="{{root}}img/git.png" width="1920" height="1200" loading="lazy" alt="[[Git changes with a line by line diff||Git değişiklikleri, satır satır fark görünümüyle]]">
+  </section>
+  <section class="row">
+    <div>
+      <h2>[[Can't remember the flags?||Parametreler aklında kalmıyor mu?]]</h2>
+      <p>[[Fill in a form and watch the command take shape. Ask what each part means, run it, or save it as a button. When a command fails, common errors come with an explanation and a fix you can run.||Formu doldur, komut gözünün önünde oluşsun. Her parçasının ne yaptığını sor, çalıştır ya da düğme olarak sakla. Komut hata verirse sık görülen hatalar açıklamasıyla ve çalıştırabileceğin bir düzeltmeyle gelir.]]</p>
+    </div>
+    <img class="shot" src="{{root}}img/commands.png" width="1920" height="1200" loading="lazy" alt="[[A form that builds a grep command||grep komutu oluşturan form]]">
+  </section>
+  <section class="more">
+    <div><h3>[[System at a glance||Sistem bir bakışta]]</h3><p>[[Processes, services and their logs, disks, users, scheduled jobs and live network traffic.||Çalışan programlar, servisler ve günlükleri, diskler, kullanıcılar, zamanlanmış işler ve canlı ağ trafiği.]]</p></div>
+    <div><h3>[[Archives||Arşivler]]</h3><p>[[Look inside zip, tar, 7z and rar files and take out only what you need.||zip, tar, 7z ve rar dosyalarının içine bak, yalnız gerekeni çıkar.]]</p></div>
+    <div><h3>[[A browser that follows you||Seninle gelen tarayıcı]]</h3><p>[[In an SSH tab it goes out through the server, so you can open a service running there.||SSH sekmesinde sunucunun üzerinden çıkar; orada çalışan bir servisi açabilirsin.]]</p></div>
+    <div><h3>[[Apps||Uygulamalar]]</h3><p>[[Install programs from brew, apt, dnf, pacman, apk or zypper by picking them from a list.||brew, apt, dnf, pacman, apk ya da zypper ile kurulan programları listeden seçerek kur.]]</p></div>
+    <div><h3>[[AI access, off by default||Yapay zekâ erişimi, başta kapalı]]</h3><p>[[Tools such as Claude Code can propose commands over MCP. You approve each one unless you decide otherwise.||Claude Code gibi araçlar MCP üzerinden komut önerebilir. Aksini seçmedikçe her birini sen onaylarsın.]]</p></div>
+    <div><h3>[[Five languages, six themes||Beş dil, altı tema]]</h3><p>[[English, Turkish, Chinese, Spanish and German, each in light and dark.||Türkçe, İngilizce, Çince, İspanyolca ve Almanca; açık ve koyu görünüm.]]</p></div>
+  </section>
+  <section class="faq" id="faq">
+    <h2>[[Questions||Sorular]]</h2>
+    <div>
+{{faq}}
+    </div>
+  </section>
+</main>
+<section class="dl" id="download">
+  <div class="w">
+    <h2>[[Download||İndir]]</h2>
+    <table id="files">
+      <tr><th>macOS 14+</th><td><a href="{{dl}}macos-universal.dmg">[[Apple and Intel chips (.dmg)||Apple ve Intel çip (.dmg)]]</a></td></tr>
+      <tr><th>Debian, Ubuntu</th><td><a href="{{dl}}linux-x64.deb">Intel/AMD (.deb)</a><a href="{{dl}}linux-arm64.deb">ARM (.deb)</a></td></tr>
+      <tr><th>Fedora</th><td><a href="{{dl}}linux-x64.rpm">Intel/AMD (.rpm)</a><a href="{{dl}}linux-arm64.rpm">ARM (.rpm)</a></td></tr>
+      <tr><th>[[Other Linux||Diğer Linux]]</th><td><a href="{{dl}}linux-x64.AppImage">Intel/AMD (.AppImage)</a><a href="{{dl}}linux-arm64.AppImage">ARM (.AppImage)</a></td></tr>
+    </table>
+    <p>[[The Mac app is not notarized by Apple, so macOS blocks it the first time. Go to System Settings → Privacy &amp; Security and choose Open Anyway.||Mac uygulaması Apple'a onaylatılmadığı için macOS ilk açılışta engeller. Sistem Ayarları → Gizlilik ve Güvenlik bölümünde Yine de Aç'ı seç.]]</p>
+    <p>[[This is an early release. If something breaks, <a href="https://github.com/tesodev-com/vk-terminal/issues">tell us</a>.||Bu erken bir sürüm. Bir şey bozulursa <a href="https://github.com/tesodev-com/vk-terminal/issues">bize yaz</a>.]]</p>
+  </div>
+</section>
+<footer><div class="w"><span>© 2026 Tesodev, MIT</span><a href="https://github.com/tesodev-com/vk-terminal">[[Source code||Kaynak kod]]</a><a href="https://github.com/tesodev-com/vk-terminal/blob/main/CONTRIBUTING.md">[[Contribute||Katkı]]</a><a href="https://github.com/tesodev-com/vk-terminal/releases">[[All releases||Bütün sürümler]]</a></div></footer>
+<script>
+const $ = (id) => document.getElementById(id)
+const base = '{{dl}}'
+const ua = navigator.userAgent
+if (/Macintosh/.test(ua) && !navigator.maxTouchPoints) {
+  $('get').href = base + 'macos-universal.dmg'
+  $('get').textContent = '[[Download for Mac||Mac için indir]]'
+}
+const acts = [
+  ['[[Compress the src folder||src klasörünü sıkıştır]]', "tar -czf src.tar.gz src", ''],
+  ['[[Make deploy.sh executable||deploy.sh çalıştırılabilir olsun]]', 'chmod +x deploy.sh', ''],
+  ['[[Create an SSH key||SSH anahtarı oluştur]]', 'ssh-keygen -t ed25519 -f ~/.ssh/work', 'Generating public/private ed25519 key pair.'],
+  ['[[Install the key on a server||Anahtarı sunucuya kur]]', 'ssh-copy-id -i ~/.ssh/work.pub web', 'Number of key(s) added: 1'],
+  ['[[Find "forecast" in files||Dosyalarda "forecast" ara]]', 'grep -rnI -i -F -e forecast .', "./src/main.ts:1:import { forecast } from './forecast'"],
+]
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
+let done = [], run = 0
+const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;')
+const ps = '<i>ada</i> <u>aurora</u> % '
+const draw = (tail) => { $('term').innerHTML = done.join('') + ps + tail + '<span class="cur"></span>' }
+async function play(i) {
+  const me = ++run, [, cmd, out] = acts[i]
+  ;[...$('acts').children].forEach((b, n) => b.setAttribute('aria-pressed', n === i))
+  if (!calm) for (let n = 1; n < cmd.length; n++) { draw(esc(cmd.slice(0, n))); await new Promise((r) => setTimeout(r, 18)); if (me !== run) return }
+  done = [...done, ps + esc(cmd) + '\n' + (out ? esc(out) + '\n' : '')].slice(-4)
+  draw('')
+}
+acts.forEach(([label], i) => {
+  const b = document.createElement('button')
+  b.type = 'button'; b.setAttribute('aria-pressed', false)
+  b.textContent = label
+  b.onclick = () => play(i)
+  $('acts').append(b)
+})
+draw('')
+</script>
+</body>
+</html>

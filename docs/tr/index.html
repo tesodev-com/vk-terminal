@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VK Terminal: dosya yöneticisi, SSH ve Git yanında duran terminal</title>
+<meta name="description" content="macOS ve Linux için ücretsiz, açık kaynak terminal. Dosya yöneticisi, editör, Git ve SSH araçları gerçek bir kabuğun yanında durur, aynı klasörü gösterir.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#12241e">
+<link rel="canonical" href="https://tesodev-com.github.io/vk-terminal/tr/">
+<link rel="alternate" hreflang="en" href="https://tesodev-com.github.io/vk-terminal/">
+<link rel="alternate" hreflang="tr" href="https://tesodev-com.github.io/vk-terminal/tr/">
+<link rel="alternate" hreflang="x-default" href="https://tesodev-com.github.io/vk-terminal/">
+<link rel="sitemap" type="application/xml" href="https://tesodev-com.github.io/vk-terminal/sitemap.xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VK Terminal">
+<meta property="og:title" content="VK Terminal: dosya yöneticisi, SSH ve Git yanında duran terminal">
+<meta property="og:description" content="macOS ve Linux için ücretsiz, açık kaynak terminal. Dosya yöneticisi, editör, Git ve SSH araçları gerçek bir kabuğun yanında durur, aynı klasörü gösterir.">
+<meta property="og:url" content="https://tesodev-com.github.io/vk-terminal/tr/">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://tesodev-com.github.io/vk-terminal/img/files.png">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1200">
+<meta property="og:image:alt" content="VK Terminal, terminalin yanında bir klasörü gösteriyor">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://github.com/tesodev-com#org","name":"Tesodev","url":"https://github.com/tesodev-com"},{"@type":"SoftwareApplication","@id":"https://tesodev-com.github.io/vk-terminal/#app","name":"VK Terminal","description":"macOS ve Linux için ücretsiz, açık kaynak terminal. Dosya yöneticisi, editör, Git ve SSH araçları gerçek bir kabuğun yanında durur, aynı klasörü gösterir.","url":"https://tesodev-com.github.io/vk-terminal/tr/","applicationCategory":"DeveloperApplication","operatingSystem":"macOS 14+, Linux","softwareVersion":"0.1.0","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"license":"https://opensource.org/license/mit","downloadUrl":"https://github.com/tesodev-com/vk-terminal/releases/latest","sameAs":"https://github.com/tesodev-com/vk-terminal","image":"https://tesodev-com.github.io/vk-terminal/img/icon.png","screenshot":["https://tesodev-com.github.io/vk-terminal/img/files.png","https://tesodev-com.github.io/vk-terminal/img/ssh.png","https://tesodev-com.github.io/vk-terminal/img/git.png","https://tesodev-com.github.io/vk-terminal/img/commands.png"],"featureList":["Kabukla eşzamanlı dosya yöneticisi","SSH bağlantıları, anahtarları ve kayıtlı sunucular","Sürükleyip bırakarak dosya aktarma","Metin editörü","Git değişiklikleri, dalları ve geçmişi","Kabuk komutu oluşturan formlar","Süreçler, servisler, günlükler, diskler ve ağ trafiği","zip, tar, 7z ve rar arşivleri","SSH sunucusu üzerinden çıkabilen tarayıcı","Her komutta onay isteyen MCP sunucusu"],"author":{"@id":"https://github.com/tesodev-com#org"},"publisher":{"@id":"https://github.com/tesodev-com#org"}},{"@type":"WebPage","@id":"https://tesodev-com.github.io/vk-terminal/tr/","url":"https://tesodev-com.github.io/vk-terminal/tr/","name":"VK Terminal: dosya yöneticisi, SSH ve Git yanında duran terminal","description":"macOS ve Linux için ücretsiz, açık kaynak terminal. Dosya yöneticisi, editör, Git ve SSH araçları gerçek bir kabuğun yanında durur, aynı klasörü gösterir.","inLanguage":"tr","about":{"@id":"https://tesodev-com.github.io/vk-terminal/#app"}},{"@type":"FAQPage","@id":"https://tesodev-com.github.io/vk-terminal/tr/#faq","inLanguage":"tr","mainEntity":[{"@type":"Question","name":"VK Terminal nedir?","acceptedAnswer":{"@type":"Answer","text":"VK Terminal, macOS ve Linux için ücretsiz ve açık kaynak bir terminal uygulamasıdır. Kabuğun yanında grafik bir masaüstü bulunur: dosya yöneticisi, editör, Git, SSH araçları, tarayıcı ve sistem ekranları. Masaüstü hep kabuğun bulunduğu klasörü gösterir."}},{"@type":"Question","name":"Hangi sistemlerde çalışır?","acceptedAnswer":{"@type":"Answer","text":"Apple ve Intel çipli Mac'lerde macOS 14 ve sonrası; Intel/AMD (x64) ve ARM (arm64) işlemcilerde Linux. Linux paketleri .deb, .rpm ve .AppImage olarak gelir. Windows sürümü henüz yok."}},{"@type":"Question","name":"Kullandığım kabuğu bırakmam gerekir mi?","acceptedAnswer":{"@type":"Answer","text":"Hayır. Her sekme zaten kullandığın kabuğu kendi ayarlarınla açar. zsh, bash, fish ve sh desteklenir."}},{"@type":"Question","name":"Sunucumu bununla yönetebilir miyim?","acceptedAnswer":{"@type":"Answer","text":"Evet. SSH sekmesi açınca dosya yöneticisi, editör, günlükler, servisler ve diskler o sunucuda çalışır. Dosyaları sürükleyerek kopyalayabilirsin, iki sunucu arasında da."}},{"@type":"Question","name":"Verilerimi topluyor mu?","acceptedAnswer":{"@type":"Answer","text":"Hayır. Kullanım verisi göndermez, hesap istemez. Komut geçmişi bilgisayarında kalır."}},{"@type":"Question","name":"Gerçekten ücretsiz mi?","acceptedAnswer":{"@type":"Answer","text":"Evet. Tesodev tarafından MIT lisansıyla yayınlanır; iş yerinde de kullanabilir, kodunu değiştirebilirsin."}}]}]}</script>
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: Atkinson; src: url(../fonts/atkinson-hyperlegible-next-latin-ext-wght-normal.woff2); font-weight: 200 800; font-display: swap; unicode-range: U+0100-02AF, U+1E00-1EFF, U+20A0-20AB; }
+@font-face { font-family: Atkinson; src: url(../fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2); font-weight: 200 800; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+2000-206F, U+2190-2193; }
+@font-face { font-family: JB; src: url(../fonts/jetbrains-mono-latin-ext-400-normal.woff2); font-display: swap; unicode-range: U+0100-02AF; }
+@font-face { font-family: JB; src: url(../fonts/jetbrains-mono-latin-400-normal.woff2); font-display: swap; unicode-range: U+0000-00FF, U+0131, U+2000-206F; }
+:root { --pine: #12241e; --pine-2: #1c332b; --sage: #dfe1df; --desk: #fafbfa; --ink: #16211d; --ink-2: #4b5852; --gold: #f0b429; --act: #14664c; --mint: #dfe8e1; --mint-2: #9fb3a8; --line: #ccd2ce; --mono: JB, Menlo, monospace; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--desk); color: var(--ink); font: 18px/1.55 Atkinson, system-ui, sans-serif; }
+a { color: var(--act); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+h1, h2, h3, p { margin: 0; }
+h1, h2 { text-wrap: balance; }
+.w { width: min(1120px, 100% - 40px); margin-inline: auto; }
+.top { background: var(--pine); color: var(--mint); }
+nav { display: flex; align-items: center; gap: 22px; padding: 18px 0; font-size: 16px; }
+nav b { display: flex; align-items: center; gap: 9px; margin-right: auto; font-size: 17px; }
+nav a { color: var(--mint); text-decoration: none; }
+nav a:hover { text-decoration: underline; }
+.hero { padding: 56px 0 0; }
+h1 { max-width: 15ch; font-size: clamp(38px, 6.4vw, 68px); font-weight: 700; line-height: 1.04; letter-spacing: -.02em; }
+.hero > p { max-width: 56ch; margin-top: 20px; font-size: 20px; color: #c2d0c7; }
+.get { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-top: 28px; }
+.get a:not(.main) { color: var(--mint); }
+.main { padding: 13px 20px; border-radius: 8px; background: var(--gold); color: #1c1503; font-weight: 650; text-decoration: none; }
+.main:hover { background: #ffc748; }
+.shot { display: block; width: 100%; height: auto; border-radius: 10px; }
+.hero .shot { margin-top: 48px; border-radius: 10px 10px 0 0; box-shadow: 0 0 0 1px #35504460; }
+/* Tıkla, komutu gör */
+.try { display: grid; grid-template-columns: 1fr 1fr; margin: 84px 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.try > div:first-child { padding: 34px 34px 38px; background: #fff; }
+h2 { font-size: 32px; line-height: 1.15; letter-spacing: -.01em; }
+.try p { margin: 12px 0 22px; color: var(--ink-2); }
+.acts { display: grid; gap: 2px; margin: 0 -10px; }
+.acts button { padding: 9px 10px; border: 0; border-radius: 6px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.acts button:hover { background: #eef1ee; }
+.acts button[aria-pressed=true] { background: #f7dfa9; }
+.term { min-height: 330px; padding: 34px 26px; background: var(--pine); color: var(--mint); font: 14.5px/1.75 var(--mono); overflow-wrap: anywhere; white-space: pre-wrap; }
+.term i { font-style: normal; color: #83c582; } .term u { text-decoration: none; color: var(--gold); }
+.term .cur { display: inline-block; width: .6em; height: 1.15em; vertical-align: -.2em; border: 1px solid var(--gold); }
+.row { display: grid; grid-template-columns: 5fr 7fr; gap: 48px; align-items: center; margin: 84px 0; }
+.row p { margin-top: 12px; color: var(--ink-2); max-width: 46ch; }
+.row .shot { border: 1px solid var(--line); }
+.row:nth-of-type(even) .shot { order: -1; }
+.row:nth-of-type(even) { grid-template-columns: 7fr 5fr; }
+.more { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px 40px; padding: 60px 0; border-top: 1px solid var(--line); }
+.more h3 { font-size: 18px; } .more p { color: var(--ink-2); font-size: 17px; }
+.faq { display: grid; grid-template-columns: 1fr 2fr; gap: 24px 48px; padding: 60px 0 72px; border-top: 1px solid var(--line); }
+.faq h3 { font-size: 18px; } .faq p { margin: 4px 0 24px; max-width: 64ch; color: var(--ink-2); }
+.dl { padding: 64px 0; background: var(--sage); }
+.dl table { width: 100%; margin-top: 24px; border-collapse: collapse; }
+.dl th, .dl td { padding: 13px 0; border-top: 1px solid #b9c0bb; text-align: left; vertical-align: top; }
+.dl th { width: 34%; font-weight: 650; }
+.dl td a { display: inline-block; margin-right: 22px; }
+.dl > div > p { max-width: 68ch; margin-top: 20px; font-size: 17px; }
+footer { padding: 34px 0 48px; background: var(--pine); color: var(--mint-2); font-size: 16px; }
+footer a { color: var(--mint); } footer .w { display: flex; flex-wrap: wrap; gap: 8px 26px; }
+@media (max-width: 800px) {
+  body { font-size: 17px; } nav { gap: 16px; } .hero { padding-top: 30px; }
+  .try, .row, .row:nth-of-type(even) { grid-template-columns: minmax(0, 1fr); gap: 24px; margin: 56px 0; } .try { gap: 0; }
+  .row:nth-of-type(even) .shot { order: 0; } .try > div:first-child { padding: 24px; } .term { padding: 24px; min-height: 220px; }
+  .more, .faq { grid-template-columns: 1fr; } .dl th, .dl td { display: block; width: auto; } .dl td { border: 0; padding-top: 0; }
+}
+@media (max-width: 480px) { nav .wide { display: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="w">
+    <nav aria-label="Ana menü">
+      <b><img src="../icon.svg" width="28" height="28" alt="">VK Terminal</b>
+      <a class="wide" href="#download">İndir</a>
+      <a href="https://github.com/tesodev-com/vk-terminal">GitHub</a>
+      <a href="../" hreflang="en" lang="en">English</a>
+    </nav>
+    <div class="hero">
+      <h1>Yanında masaüstü olan terminal</h1>
+      <p>Her sekme gerçek bir kabuk. Yanında aynı klasörü gösteren bir masaüstü var. Bir şeye tıklayınca komutu terminalde görünür. Komut yazınca masaüstü de ona uyar.</p>
+      <div class="get">
+        <a class="main" id="get" href="#download">İndir</a>
+        <span>macOS ve Linux için, ücretsiz ve açık kaynak</span>
+      </div>
+      <img class="shot" fetchpriority="high" src="../img/files.png" width="1920" height="1200" alt="VK Terminal: solda sağ tık menüsü açık bir klasör, sağda aynı klasördeki terminal">
+    </div>
+  </div>
+</header>
+<main class="w">
+  <section class="try">
+    <div>
+      <h2>Sen tıkla, komutunu göstersin</h2>
+      <p>Masaüstü işini sıradan komutlarla yapar, sen de kullandıkça öğrenirsin. Birkaçını dene:</p>
+      <div class="acts" id="acts"></div>
+    </div>
+    <div class="term" id="term" aria-live="polite"></div>
+  </section>
+  <section class="row">
+    <div>
+      <h2>Sunucu da kendi bilgisayarın gibi</h2>
+      <p>SSH sekmesi açınca aynı ekranlar öbür makinede çalışır: dosyalar, editör, günlükler, diskler. Dosyaları sürükleyerek kopyala, iki sunucu arasında bile. Anahtar oluştur, sunucuya kur; adımlarını aramana gerek kalmaz.</p>
+    </div>
+    <img class="shot" src="../img/ssh.png" width="1920" height="1200" loading="lazy" alt="Terminalin yanında SSH anahtarları ve kayıtlı sunucular">
+  </section>
+  <section class="row">
+    <div>
+      <h2>Kaydetmeden önce ne değişti, gör</h2>
+      <p>Git ekranı değişiklikleri satır satır, dalları ve son kayıtları gösterir. Ekleme, kaydetme ve gönderme sıradan git komutlarıyla yapılır.</p>
+    </div>
+    <img class="shot" src="../img/git.png" width="1920" height="1200" loading="lazy" alt="Git değişiklikleri, satır satır fark görünümüyle">
+  </section>
+  <section class="row">
+    <div>
+      <h2>Parametreler aklında kalmıyor mu?</h2>
+      <p>Formu doldur, komut gözünün önünde oluşsun. Her parçasının ne yaptığını sor, çalıştır ya da düğme olarak sakla. Komut hata verirse sık görülen hatalar açıklamasıyla ve çalıştırabileceğin bir düzeltmeyle gelir.</p>
+    </div>
+    <img class="shot" src="../img/commands.png" width="1920" height="1200" loading="lazy" alt="grep komutu oluşturan form">
+  </section>
+  <section class="more">
+    <div><h3>Sistem bir bakışta</h3><p>Çalışan programlar, servisler ve günlükleri, diskler, kullanıcılar, zamanlanmış işler ve canlı ağ trafiği.</p></div>
+    <div><h3>Arşivler</h3><p>zip, tar, 7z ve rar dosyalarının içine bak, yalnız gerekeni çıkar.</p></div>
+    <div><h3>Seninle gelen tarayıcı</h3><p>SSH sekmesinde sunucunun üzerinden çıkar; orada çalışan bir servisi açabilirsin.</p></div>
+    <div><h3>Uygulamalar</h3><p>brew, apt, dnf, pacman, apk ya da zypper ile kurulan programları listeden seçerek kur.</p></div>
+    <div><h3>Yapay zekâ erişimi, başta kapalı</h3><p>Claude Code gibi araçlar MCP üzerinden komut önerebilir. Aksini seçmedikçe her birini sen onaylarsın.</p></div>
+    <div><h3>Beş dil, altı tema</h3><p>Türkçe, İngilizce, Çince, İspanyolca ve Almanca; açık ve koyu görünüm.</p></div>
+  </section>
+  <section class="faq" id="faq">
+    <h2>Sorular</h2>
+    <div>
+      <h3>VK Terminal nedir?</h3>
+      <p>VK Terminal, macOS ve Linux için ücretsiz ve açık kaynak bir terminal uygulamasıdır. Kabuğun yanında grafik bir masaüstü bulunur: dosya yöneticisi, editör, Git, SSH araçları, tarayıcı ve sistem ekranları. Masaüstü hep kabuğun bulunduğu klasörü gösterir.</p>
+      <h3>Hangi sistemlerde çalışır?</h3>
+      <p>Apple ve Intel çipli Mac'lerde macOS 14 ve sonrası; Intel/AMD (x64) ve ARM (arm64) işlemcilerde Linux. Linux paketleri .deb, .rpm ve .AppImage olarak gelir. Windows sürümü henüz yok.</p>
+      <h3>Kullandığım kabuğu bırakmam gerekir mi?</h3>
+      <p>Hayır. Her sekme zaten kullandığın kabuğu kendi ayarlarınla açar. zsh, bash, fish ve sh desteklenir.</p>
+      <h3>Sunucumu bununla yönetebilir miyim?</h3>
+      <p>Evet. SSH sekmesi açınca dosya yöneticisi, editör, günlükler, servisler ve diskler o sunucuda çalışır. Dosyaları sürükleyerek kopyalayabilirsin, iki sunucu arasında da.</p>
+      <h3>Verilerimi topluyor mu?</h3>
+      <p>Hayır. Kullanım verisi göndermez, hesap istemez. Komut geçmişi bilgisayarında kalır.</p>
+      <h3>Gerçekten ücretsiz mi?</h3>
+      <p>Evet. Tesodev tarafından MIT lisansıyla yayınlanır; iş yerinde de kullanabilir, kodunu değiştirebilirsin.</p>
+    </div>
+  </section>
+</main>
+<section class="dl" id="download">
+  <div class="w">
+    <h2>İndir</h2>
+    <table id="files">
+      <tr><th>macOS 14+</th><td><a href="https://github.com/tesodev-com/vk-terminal/releases/latest/download/vk-terminal-macos-universal.dmg">Apple ve Intel çip (.dmg)</a></td></tr>
+      <tr><th>Debian, Ubuntu</th><td><a href="https://github.com/tesodev-com/vk-terminal/releases/latest/download/vk-terminal-linux-x64.deb">Intel/AMD (.deb)</a><a href="https://github.com/tesodev-com/vk-terminal/releases/latest/download/vk-terminal-linux-arm64.deb">ARM (.deb)</a></td></tr>
+      <tr><th>Fedora</th><td><a href="https://github.com/tesodev-com/vk-terminal/releases/latest/download/vk-terminal-linux-x64.rpm">Intel/AMD (.rpm)</a><a href="https://github.com/tesodev-com/vk-terminal/releases/latest/download/vk-terminal-linux-arm64.rpm">ARM (.rpm)</a></td></tr>
+      <tr><th>Diğer Linux</th><td><a href="https://github.com/tesodev-com/vk-terminal/releases/latest/download/vk-terminal-linux-x64.AppImage">Intel/AMD (.AppImage)</a><a href="https://github.com/tesodev-com/vk-terminal/releases/latest/download/vk-terminal-linux-arm64.AppImage">ARM (.AppImage)</a></td></tr>
+    </table>
+    <p>Mac uygulaması Apple'a onaylatılmadığı için macOS ilk açılışta engeller. Sistem Ayarları → Gizlilik ve Güvenlik bölümünde Yine de Aç'ı seç.</p>
+    <p>Bu erken bir sürüm. Bir şey bozulursa <a href="https://github.com/tesodev-com/vk-terminal/issues">bize yaz</a>.</p>
+  </div>
+</section>
+<footer><div class="w"><span>© 2026 Tesodev, MIT</span><a href="https://github.com/tesodev-com/vk-terminal">Kaynak kod</a><a href="https://github.com/tesodev-com/vk-terminal/blob/main/CONTRIBUTING.md">Katkı</a><a href="https://github.com/tesodev-com/vk-terminal/releases">Bütün sürümler</a></div></footer>
+<script>
+const $ = (id) => document.getElementById(id)
+const base = 'https://github.com/tesodev-com/vk-terminal/releases/latest/download/vk-terminal-'
+const ua = navigator.userAgent
+if (/Macintosh/.test(ua) && !navigator.maxTouchPoints) {
+  $('get').href = base + 'macos-universal.dmg'
+  $('get').textContent = 'Mac için indir'
+}
+const acts = [
+  ['src klasörünü sıkıştır', "tar -czf src.tar.gz src", ''],
+  ['deploy.sh çalıştırılabilir olsun', 'chmod +x deploy.sh', ''],
+  ['SSH anahtarı oluştur', 'ssh-keygen -t ed25519 -f ~/.ssh/work', 'Generating public/private ed25519 key pair.'],
+  ['Anahtarı sunucuya kur', 'ssh-copy-id -i ~/.ssh/work.pub web', 'Number of key(s) added: 1'],
+  ['Dosyalarda "forecast" ara', 'grep -rnI -i -F -e forecast .', "./src/main.ts:1:import { forecast } from './forecast'"],
+]
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
+let done = [], run = 0
+const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;')
+const ps = '<i>ada</i> <u>aurora</u> % '
+const draw = (tail) => { $('term').innerHTML = done.join('') + ps + tail + '<span class="cur"></span>' }
+async function play(i) {
+  const me = ++run, [, cmd, out] = acts[i]
+  ;[...$('acts').children].forEach((b, n) => b.setAttribute('aria-pressed', n === i))
+  if (!calm) for (let n = 1; n < cmd.length; n++) { draw(esc(cmd.slice(0, n))); await new Promise((r) => setTimeout(r, 18)); if (me !== run) return }
+  done = [...done, ps + esc(cmd) + '\n' + (out ? esc(out) + '\n' : '')].slice(-4)
+  draw('')
+}
+acts.forEach(([label], i) => {
+  const b = document.createElement('button')
+  b.type = 'button'; b.setAttribute('aria-pressed', false)
+  b.textContent = label
+  b.onclick = () => play(i)
+  $('acts').append(b)
+})
+draw('')
+</script>
+</body>
+</html>

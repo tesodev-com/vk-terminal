@@ -1,0 +1,41 @@
+[package]
+name = "vk-terminal"
+version = "0.1.0"
+edition = "2021"
+description = "A terminal with a desktop next to it"
+license = "MIT"
+repository = "https://github.com/tesodev-com/vk-terminal"
+authors = ["Tesodev"]
+
+[lib]
+name = "vk_terminal"
+crate-type = ["rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+# "unstable": tarayıcı uygulaması ana pencerenin içine ikinci bir webview koyar.
+# "macos-proxy": uzak sekmede tarayıcı sunucunun ağından çıkar (macOS 14+).
+tauri = { version = "2", features = ["unstable", "macos-proxy"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+portable-pty = "0.9"
+notify = "8"
+trash = "5"
+libc = "0.2"
+tauri-plugin-notification = "2"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = "0.6"
+objc2-foundation = { version = "0.3", default-features = false, features = ["std", "NSString", "NSError", "NSURL", "NSDictionary", "NSArray", "NSGeometry", "NSOperation", "NSProcessInfo"] }
+objc2-app-kit = { version = "0.3", default-features = false, features = ["std", "block2", "NSDragging", "NSDraggingItem", "NSDraggingSession", "NSEvent", "NSFilePromiseProvider", "NSGraphicsContext", "NSImage", "NSPasteboard", "NSResponder", "NSView", "NSWindow", "NSWorkspace"] }
+block2 = "0.6"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+gtk = { version = "0.19", features = ["v3_24"] }
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true

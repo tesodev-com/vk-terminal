@@ -1,0 +1,5 @@
+# VK Terminal: kullanıcının kendi zsh ayarlarını bozmadan entegrasyonu yükler.
+_vk_dir=$VK_DIR; unset VK_DIR
+if [[ -n ${VK_ZDOTDIR+x} ]]; then export ZDOTDIR=$VK_ZDOTDIR; unset VK_ZDOTDIR; else unset ZDOTDIR; fi
+[[ -r ${ZDOTDIR:-$HOME}/.zshenv ]] && source ${ZDOTDIR:-$HOME}/.zshenv
+[[ -o interactive && -r $_vk_dir/vk.zsh ]] && source $_vk_dir/vk.zsh

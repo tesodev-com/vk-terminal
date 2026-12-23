@@ -1,0 +1,18 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "main",
+  "description": "Yalnızca uygulamanın kendi arayüzü. Tarayıcı webview'ları (web-*) hiçbir izin almaz.",
+  "webviews": ["main"],
+  "permissions": [
+    "core:event:default", "core:path:allow-resolve-directory", "core:webview:allow-internal-toggle-devtools",
+    "core:window:allow-start-dragging", "core:window:allow-internal-toggle-maximize",
+    "core:window:allow-set-theme", "core:window:allow-destroy", "core:window:allow-close",
+    "allow-pty-open", "allow-pty-write", "allow-pty-resize", "allow-pty-ack", "allow-pty-close", "allow-pty-reset",
+    "allow-pty-run", "allow-pty-probe", "allow-shells", "allow-home", "allow-list-dir", "allow-read-file",
+    "allow-write-file", "allow-exec", "allow-trash-paths", "allow-watch-dir", "allow-transfer", "allow-relay", "allow-downloads", "allow-drag-out", "allow-forward",
+    "allow-browser-open", "allow-browser-bounds", "allow-browser-visible", "allow-browser-go", "allow-browser-close",
+    "allow-browser-reply", "allow-browser-trust", "allow-browser-external",
+    "allow-set-menu", "allow-quit",
+    "allow-mcp-serve", "allow-mcp-reply", "allow-mcp-exe", "allow-to-front", "allow-notify", "allow-history-load", "allow-history-save"
+  ]
+}

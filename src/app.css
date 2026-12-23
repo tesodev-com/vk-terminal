@@ -1,0 +1,62 @@
+/* Renkler seçili temadan türer (themes.ts): --frame terminal, --tint yazı tonu, --mark klasör ve seçim. */
+:root {
+  --frame-2: color-mix(in oklab, var(--frame) 88%, var(--on-frame)); --on-frame-2: color-mix(in oklab, var(--on-frame) 62%, var(--frame));
+  --act: var(--act-l); --on-act: #fff; --mark-2: color-mix(in oklab, var(--mark) 82%, #000);
+  --desk: color-mix(in oklab, var(--tint) 1.5%, #fdfdfd); --bar: color-mix(in oklab, var(--tint) 9%, #f5f6f5);
+  --ink: color-mix(in oklab, var(--tint) 60%, #0c0c0c); --pop: #fff;
+  --bad: #b3301c; --bad-bg: #fbe3dd; --good: #1c7a4d; --remote: #2a5fa8;
+  --ink-2: color-mix(in oklab, var(--ink) 70%, var(--desk)); --line: color-mix(in oklab, var(--ink) 16%, var(--desk)); --hover: color-mix(in oklab, var(--ink) 6%, var(--desk));
+  --sel: color-mix(in oklab, var(--mark) 42%, var(--desk)); --sel-ink: var(--ink);
+  --mono: 'JetBrains Mono', Menlo, 'DejaVu Sans Mono', monospace;
+  color-scheme: light;
+  font: 14px/1.4 'Atkinson Hyperlegible Next Variable', system-ui, 'PingFang SC', 'Noto Sans CJK SC', sans-serif;
+}
+:root[data-theme='dark'] {
+  --act: var(--act-d); --on-act: #101412;
+  --desk: color-mix(in oklab, var(--tint) 22%, #1e2120); --bar: color-mix(in oklab, var(--tint) 18%, #303534); --pop: var(--bar);
+  --ink: #e8ece9; --bad: #ff9c8a; --bad-bg: #4a261f; --good: #83c582; --remote: #8dbcf5;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; min-width: 0; }
+html, body, #app { height: 100%; margin: 0; overflow: hidden; }
+body { background: var(--frame); color: var(--ink); user-select: none; -webkit-user-select: none; cursor: default; }
+button, input, select { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; text-align: left; }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: 20px; font-weight: 700; line-height: 1.2; }
+h2 { font-size: 15px; font-weight: 700; }
+:focus { outline: none; }
+:focus-visible { outline: 2px solid var(--act); outline-offset: -2px; }
+code, .mono { font-family: var(--mono); font-size: 12px; }
+.sub { color: var(--ink-2); }
+.cut { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.field { height: 32px; padding: 0 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--desk); user-select: text; -webkit-user-select: text; }
+.field:focus { border-color: var(--act); outline: 1px solid var(--act); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 32px; padding: 0 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--desk); white-space: nowrap; }
+.btn:hover:not(:disabled) { background: var(--hover); }
+.btn.go { background: var(--act); border-color: var(--act); color: var(--on-act); font-weight: 600; }
+.btn.go:hover:not(:disabled) { filter: brightness(1.1); }
+.btn.bad { background: var(--bad); border-color: var(--bad); color: var(--desk); font-weight: 600; }
+.btn:disabled { opacity: .45; }
+.ico { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 6px; flex: none; }
+.ico:hover:not(:disabled) { background: color-mix(in srgb, currentColor 11%, transparent); }
+.ico:disabled { opacity: .3; }
+.ico.on { background: color-mix(in srgb, currentColor 15%, transparent); }
+.app { display: flex; flex-direction: column; height: 100%; }
+.app > header { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-bottom: 1px solid var(--line); flex: none; }
+.scroll { flex: 1; overflow: auto; min-height: 0; }
+.empty { display: grid; gap: 10px; justify-items: start; align-content: center; max-width: 420px; height: 100%; margin: auto; padding: 24px; }
+.drop { box-shadow: inset 0 0 0 2px var(--mark) !important; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th { position: sticky; top: 0; z-index: 1; background: var(--desk); color: var(--ink-2); font-weight: 500; text-align: left; box-shadow: inset 0 -1px var(--line); }
+th, td { padding: 6px 14px; white-space: nowrap; }
+th.n, td.n { text-align: right; }
+tbody tr:hover { background: var(--hover); }
+::-webkit-scrollbar { width: 11px; height: 11px; }
+::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--ink-2) 40%, transparent); border: 3px solid transparent; background-clip: content-box; border-radius: 6px; }
+::-webkit-scrollbar-corner { background: none; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+.xterm .cmd-mark { width: 14px !important; margin-left: -13px; cursor: pointer; pointer-events: auto; z-index: 8; }
+.xterm .cmd-mark::before { content: ''; position: absolute; left: 2px; top: 50%; width: 7px; height: 7px; margin-top: -3.500px; border-radius: 50%; background: var(--good); opacity: .75; }
+.xterm .cmd-mark.bad::before { background: var(--bad); opacity: 1; }
+.xterm .cmd-mark:hover::before { opacity: 1; box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 25%, transparent); }

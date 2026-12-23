@@ -28,7 +28,7 @@ macOS 14+ and Linux. Built with Tauri 2, Svelte 5 and xterm.js. The interface is
 
 Get the package for your system from the [latest release](https://github.com/tesodev-com/vk-terminal/releases/latest).
 
-**macOS.** Open the `.dmg` and drag the app to Applications. It runs on Apple and Intel chips. The app is not notarized by Apple, so macOS blocks it the first time: go to System Settings → Privacy & Security and choose **Open Anyway**.
+**macOS.** Open the `.dmg` and drag the app to Applications. It runs on Apple and Intel chips. It is signed by Tesodev and notarized by Apple.
 
 **Debian, Ubuntu**
 

@@ -12,7 +12,7 @@ Arayüzde yapılan dosya işlemleri terminalde görünür komutlar olarak çalı
 
 Paketler [sürümler sayfasında](https://github.com/tesodev-com/vk-terminal/releases/latest): macOS için `.dmg` (Apple ve Intel çip), Linux için `.deb`, `.rpm` ve `.AppImage` (x64 ve ARM).
 
-Mac paketi Apple'a onaylatılmadı. İlk açılışta macOS engellerse Sistem Ayarları → Gizlilik ve Güvenlik → **Yine de Aç** de.
+Mac paketi Tesodev imzalı ve Apple onaylıdır.
 
 ## Kaynaktan çalıştırma
 

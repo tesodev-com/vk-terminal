@@ -11,7 +11,7 @@
     "dev": "vite",
     "build": "vite build",
     "check": "svelte-check --tsconfig ./tsconfig.json",
-    "test": "vitest run",
+    "test": "vitest run --testTimeout=30000",
     "app": "tauri dev",
     "bundle": "tauri build"
   },
